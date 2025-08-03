@@ -1,0 +1,49 @@
+.main{
+    position: absolute;
+    transform: translate(-50% ,-50%);
+    top: 50%;
+    left: 50%
+    
+}
+.textdesign, input, select, option, button{
+    width: 80%;
+}
+
+.textdesign p{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    margin: 10px auto;
+    width: 50%;
+}
+.bottom button{
+    margin: 10px;
+    height: 35px;
+}
+
+.canvas{
+    border: 2px double black;
+    border-radius: 20px;
+}
+.top, .bottom{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 20px 0 20px 0;
+}
+.bottom button{
+    border-radius: 20px;
+}
+
+.btn_clear{
+    background-color: red;
+    color: bisque;
+}
+
+.btn_save{
+    background-color: green;
+    color: bisque;
+}
+
+.btn_retrive{
+    background-color: brown;
+    color: bisque;
+}

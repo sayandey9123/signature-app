@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signature App</title>
+    <link href="style.css" rel="stylesheet">
+    <style>
+        
+       
+
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="top">
+
+            <div class="textdesign">
+                <p>Text Color Picker</p>
+                <input class="formcontrol" type="color" id="colorpicker">
+            </div>
+
+            <div class="textdesign">
+                <p>Background Color</p>
+                <input class="formcontrol" type="color" id="bgcolor">
+            </div>
+
+            <div class="textdesign">
+                <p>Font Size</p>
+
+                <select id="fontsize">
+                    <option value="5">5px</option>
+                    <option value="10">10px</option>
+                    <option value="15">15px</option>
+                    <option value="20">20px</option>
+                    <option value="30">30px</option>
+                    <option value="50">50px</option>
+                </select>
+            </div>
+
+        </div>
+
+        <canvas class="canvas" id="mycanvas" width="800" height="500">
+        </canvas>
+
+        <div class="bottom">
+            <button class="btn_clear" type="button" id="clearbutton">Clear</button>
+            <button class="btn_save" type="button" id="savebutton">Save & Download</button>
+            <button class="btn_retrive" type="button" id="retrivebutton">Retrive Signature </button>
+        </div>
+    </div>
+    <script>
+        const colorpicker = document.getElementById('colorpicker');
+        const bgcolor = document.getElementById('bgcolor');
+        const canvas = document.getElementById('mycanvas');
+        const clearbutton = document.getElementById('clearbutton');
+        const savebutton = document.getElementById('savebutton');
+        const fontsize = document.getElementById('fontsize');
+        const retrivebutton = document.getElementById('retrivebutton');
+
+        const ctx = canvas.getContext('2d')
+
+        colorpicker.addEventListener('change',(e)=>{
+            ctx.strokeStyle = e.target.value;
+            ctx.fillStyle = e.target.value;
+        });
+
+        bgcolor.addEventListener('change',(e)=>{
+            ctx.fillStyle = e.target.value;
+            ctx.fillRect(0,0,800,500);
+        });
+
+
+        canvas.addEventListener('mousedown',(e)=>{
+            isDrawing = true;
+            lastX = event.offsetX;
+            lastY = event.offsetY;
+        });
+
+        canvas.addEventListener('mousemove',(e)=>{
+            if(isDrawing){
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(event.offsetX, event.offsetY);
+                ctx.stroke();
+
+                lastX = event.offsetX;
+                lastY = event.offsetY;
+            }
+        });
+
+        canvas.addEventListener('contextmenu',(e) =>{
+            e.preventDefault();
+        });
+
+        canvas.addEventListener('mouseup',()=>{
+            isDrawing = false;
+        });
+
+       
+        fontsize.addEventListener('change',(e)=>{
+            ctx.lineWidth = e.target.value;
+        });
+
+        clearbutton.addEventListener('click',()=>{
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+        })
+
+        savebutton.addEventListener('click',()=>{
+            localStorage.setItem('canvasContent',canvas.toDataURL());
+            let link = document.createElement('a');
+            link.download = 'my-canvas.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+
+        retrivebutton.addEventListener('click',()=>{
+            let savedCanvas = localStorage.getItem('canvasContent');
+
+            if (savedCanvas) {
+                let img = new Image();
+                img.src = savedCanvas;
+                ctx.drawImage(img, 0, 0);
+            };
+        });
+
+
+    </script>
+    
+</body>
+</html>
